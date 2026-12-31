@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Clinical Colors */
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+
+  /* VanaCare Botanical Light Theme Tokens */
+  --color-light-primary: #00652C;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #15803D;
+  --color-light-on-primary-container: #D3FFD5;
+
+  --color-light-secondary: #436648;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #C4EDC6;
+  --color-light-on-secondary-container: #14371D;
+
+  --color-light-tertiary: #97344A;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #B64C62;
+  --color-light-on-tertiary-container: #FFF1F1;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F6FBF2;
+  --color-light-on-background: #181D17;
+  --color-light-surface: #F6FBF2;
+  --color-light-surface-dim: #D6DCD3;
+  --color-light-surface-bright: #F6FBF2;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F0F5EC;
+  --color-light-surface-container: #EAEFE6;
+  --color-light-surface-container-high: #E4EAE1;
+  --color-light-surface-container-highest: #DFE4DB;
+  --color-light-on-surface: #181D17;
+  --color-light-surface-variant: #DAE6D7;
+  --color-light-on-surface-variant: #3F493F;
+  --color-light-outline: #6F7A6E;
+  --color-light-outline-variant: #BECABC;
+
+  /* Typography */
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-title: "Red Hat Display", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  /* Spacing Tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 20px;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Transitions */
+  --duration-state-change: 120ms;
+  --duration-surface-enter: 220ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F6FBF2;
+    color: #181D17;
+    font-family: "Instrument Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #00652C;
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for clinical panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BECABC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B9A89;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,740 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAR — Medication Administration Record | VanaCare HIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de16220a0dcaff55===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#436648',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4EDC6',
+        'light-on-secondary-container': '#14371D',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-dim': '#D6DCD3',
+        'light-surface-bright': '#F6FBF2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-surface-container-highest': '#DFE4DB',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'light-inverse-primary': '#79DB8D',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#A9D0AB',
+        'dark-on-secondary': '#14371D',
+        'dark-secondary-container': '#2E5134',
+        'dark-on-secondary-container': '#C4EDC6',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-dim': '#0F1510',
+        'dark-surface-bright': '#353B34',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-surface-container-highest': '#313630',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+        'dark-inverse-primary': '#006D30',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <!-- Root Tablet Landscape Shell (1280px+ with Health Application Background Image) -->
+  <div class="relative min-h-screen flex overflow-x-hidden">
+
+    <!-- Subtle Health Application Background Image Layer -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDH-L8e-O9OuIe3w8OhZg8lrmUb2nQBbDKJ2SfT1mDSRzxYW1VSbMmON-S8Sa9_lBJ0pnwo8vD8lidzY5rX1zQhFmPmT7zO1Mz9F1EhP3i-TYFki4Va_f2x8PbPFasjoDhQCLpQ74SN4xa2ujf12LFNweQk6bqdwt0bI7r0i9LH8WrchSVLRP7jnWLYVexL4KIosBFKdHWfbJEvn2G-cVp94Vnw4X_WgS5uSrEtB_5YZtH8dL6CxLgkz5G6" alt="Soft light green botanical medical background" class="w-full h-full object-cover opacity-45" data-stitch-original-src="7931999d44d568bc===../../images/health_bg_pattern.jpg">
+      <div class="absolute inset-0 bg-light-surface/75"></div>
+    </div>
+
+    <!-- Far-Left Compact Icon Rail (60px) -->
+    <aside class="relative z-10 w-[60px] shrink-0 min-h-screen bg-light-surface-container-lowest/95 border-r border-light-outline-variant/80 flex flex-col items-center py-gutter-lg gap-gutter-sm">
+      <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center mb-gutter-md shadow-sm" title="VanaCare HIS">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_hospital</span>
+      </div>
+
+      <a href="../admission-note/AdmissionNote.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="New admission" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md text-light-on-surface-variant hover:bg-light-secondary-container/60 hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+      </a>
+
+      <a href="../admission-note/AdmissionNote.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Admission &amp; clinical notes" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md text-light-on-surface-variant hover:bg-light-secondary-container/60 hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment</span>
+      </a>
+
+      <a href="../medication-orders/MedicationOrders.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Medication orders" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md text-light-on-surface-variant hover:bg-light-secondary-container/60 hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">medication</span>
+      </a>
+
+      <a href="../ward-round/WardRound.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Ward round &amp; vitals" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md text-light-on-surface-variant hover:bg-light-secondary-container/60 hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">vital_signs</span>
+      </a>
+
+      <a href="../mar/MAR.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="MAR schedule" aria-current="page" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-light-secondary-container text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+      </a>
+    </aside>
+
+    <!-- Ward Patient List Sidebar (248px) -->
+    <aside class="relative z-10 w-[248px] shrink-0 min-h-screen bg-light-surface-container-lowest/90 border-r border-light-outline-variant/80 p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pt-gutter-xs">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ward 3 (4)</h2>
+        <span class="font-label text-label-sm text-light-primary bg-light-secondary-container/60 px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">IPD</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm" role="list" aria-label="Ward 3 patients">
+        <!-- Active Patient Card -->
+        <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-primary text-light-on-primary rounded-md p-gutter-md shadow-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-light-on-primary/20 text-light-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">
+              <span data-design-text-token="label-lg">RK</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-headline text-label-lg text-light-on-primary truncate" data-design-text-token="label-lg">Ramesh Kulkarni</h3>
+              <p class="font-body text-label-sm text-light-on-primary-container tabular-nums" data-design-text-token="label-sm">Bed 12 · 1 due</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient 2 -->
+        <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-md p-gutter-md hover:border-light-primary hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-label-lg shrink-0">
+              <span data-design-text-token="label-lg">LN</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-headline text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Lakshmi Nair</h3>
+              <p class="font-body text-label-sm text-light-error flex items-center gap-gutter-xs tabular-nums" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                <span>Bed 13 · 2 overdue</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient 3 -->
+        <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-md p-gutter-md hover:border-light-primary hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-label-lg shrink-0">
+              <span data-design-text-token="label-lg">SI</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-headline text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Suresh Iyer</h3>
+              <p class="font-body text-label-sm text-success flex items-center gap-gutter-xs tabular-nums" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span>Bed 14 · done</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient 4 -->
+        <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-md p-gutter-md hover:border-light-primary hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-label-lg shrink-0">
+              <span data-design-text-token="label-lg">AS</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-headline text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Anita Sharma</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Bed 15 · 3 pending</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Clinical Workspace -->
+    <div class="relative z-10 flex-1 min-w-0 flex flex-col p-page-margin gap-gutter-lg">
+
+      <!-- Top Screen Navigation Bar (ScreenNav - MAR Active) -->
+      <header class="flex items-center justify-between gap-gutter-lg">
+        <nav aria-label="In-patient modules" class="flex items-center gap-gutter-sm">
+          <a href="../admission-note/AdmissionNote.html" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_add</span>
+            <span data-design-text-token="label-lg">Admission &amp; orders</span>
+          </a>
+          <a href="../ward-round/WardRound.html" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-lg">Ward round</span>
+          </a>
+          <a href="../mar/MAR.html" aria-current="page" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vaccines</span>
+            <span data-design-text-token="label-lg">MAR</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md bg-light-surface-container-lowest/90 border border-light-outline-variant/80 rounded px-gutter-md py-gutter-xs min-h-[44px]">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">calendar_today</span>
+          <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">31 Dec 2026</span>
+          <span class="text-light-outline-variant" aria-hidden="true">|</span>
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nurse Kavita · Morning shift</span>
+        </div>
+      </header>
+
+      <!-- Patient Banner (PatientBanner with NPO & Day Badges) -->
+      <section aria-label="Active patient summary" class="bg-light-surface-container-lowest/95 border border-light-outline-variant/80 rounded-md px-gutter-xl py-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-title-md shrink-0">
+            <span data-design-text-token="title-md">RK</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ramesh Kulkarni</h1>
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container/70 text-light-on-secondary-container" data-design-text-token="label-sm">General Medicine</span>
+            </div>
+            <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">
+              58 yrs · Male · UHID 000123 · IP 4567 · Bed 12 · 72 kg
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-warning-container text-on-warning-container border border-warning/30 font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-md">Allergy: Penicillin</span>
+          </span>
+          <span class="inline-flex items-center px-gutter-md py-gutter-sm rounded bg-light-secondary-container/70 text-light-on-secondary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">NPO till 12:00</span>
+          <span class="inline-flex items-center px-gutter-md py-gutter-sm rounded bg-light-surface-container text-light-on-surface font-label text-label-md tabular-nums" data-design-text-token="label-md">Day 3</span>
+        </div>
+      </section>
+
+      <!-- Circular Status Ring Graphs Row (Given, Due now, Held, Scheduled) -->
+      <section aria-label="Today&#39;s medication dose status" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <!-- Ring 1: Given (4/9) -->
+        <div class="bg-light-surface-container-lowest/95 border border-light-outline-variant/80 rounded-md px-gutter-lg py-gutter-md shadow-sm flex items-center gap-gutter-md">
+          <div class="relative w-14 h-14 shrink-0">
+            <svg viewBox="0 0 56 56" class="w-14 h-14 -rotate-90" role="img" aria-label="4 of 9 doses given">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#EAEFE6" stroke-width="5.5"></circle>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#15803D" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="76.8"></circle>
+            </svg>
+            <span id="ring-given-count" class="absolute inset-0 flex items-center justify-center font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">4</span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Given</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">of 9 doses today</p>
+          </div>
+        </div>
+
+        <!-- Ring 2: Due now (1/9) -->
+        <div class="bg-light-surface-container-lowest/95 border border-warning/40 rounded-md px-gutter-lg py-gutter-md shadow-sm flex items-center gap-gutter-md">
+          <div class="relative w-14 h-14 shrink-0">
+            <svg viewBox="0 0 56 56" class="w-14 h-14 -rotate-90" role="img" aria-label="1 dose due now: Insulin">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#EAEFE6" stroke-width="5.5"></circle>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#B45309" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="118"></circle>
+            </svg>
+            <span id="ring-due-count" class="absolute inset-0 flex items-center justify-center font-mono text-title-md text-on-warning-container tabular-nums" data-design-text-token="title-md">1</span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Due now</h2>
+            <p class="font-body text-label-sm text-on-warning-container truncate" data-design-text-token="label-sm">Insulin Regular</p>
+          </div>
+        </div>
+
+        <!-- Ring 3: Held (1/9) -->
+        <div class="bg-light-surface-container-lowest/95 border border-light-error/35 rounded-md px-gutter-lg py-gutter-md shadow-sm flex items-center gap-gutter-md">
+          <div class="relative w-14 h-14 shrink-0">
+            <svg viewBox="0 0 56 56" class="w-14 h-14 -rotate-90" role="img" aria-label="1 dose held: Metformin">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#EAEFE6" stroke-width="5.5"></circle>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#BA1A1A" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="118"></circle>
+            </svg>
+            <span class="absolute inset-0 flex items-center justify-center font-mono text-title-md text-light-error tabular-nums" data-design-text-token="title-md">1</span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Held</h2>
+            <p class="font-body text-label-sm text-light-error truncate" data-design-text-token="label-sm">Metformin · NPO</p>
+          </div>
+        </div>
+
+        <!-- Ring 4: Scheduled (3/9) -->
+        <div class="bg-light-surface-container-lowest/95 border border-light-outline-variant/80 rounded-md px-gutter-lg py-gutter-md shadow-sm flex items-center gap-gutter-md">
+          <div class="relative w-14 h-14 shrink-0">
+            <svg viewBox="0 0 56 56" class="w-14 h-14 -rotate-90" role="img" aria-label="3 doses scheduled later today">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#EAEFE6" stroke-width="5.5"></circle>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#00652C" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="92.15"></circle>
+            </svg>
+            <span class="absolute inset-0 flex items-center justify-center font-mono text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">3</span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Scheduled</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Later today</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAR Main 2-Column Workspace: Time-Slot MAR Grid + Five Rights Administration Drawer -->
+      <main class="grid grid-cols-1 lg:grid-cols-[1fr_308px] gap-gutter-lg flex-1 items-start">
+
+        <!-- Left: Time-Slot MAR Grid -->
+        <section aria-label="Medication administration time-slot grid" class="bg-light-surface-container-lowest/95 border border-light-outline-variant/80 rounded-md shadow-sm overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant/70 bg-light-surface-container-low/80">
+                  <th scope="col" class="px-gutter-md py-gutter-md font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Medication</th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">06–10</th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">10–12</th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center font-mono text-label-sm text-light-primary bg-light-secondary-container/45 tabular-nums whitespace-nowrap" data-design-text-token="label-sm">12–16 · NOW</th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">16–20</th>
+                  <th scope="col" class="px-gutter-xs py-gutter-md text-center font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">20–06</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant/50">
+
+                <!-- Row 1: Ceftriaxone -->
+                <tr class="hover:bg-light-surface-container-low/40 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded bg-light-secondary-container/60 text-light-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vaccines</span>
+                      </span>
+                      <div>
+                        <p class="font-headline text-label-lg text-light-on-surface whitespace-nowrap" data-design-text-token="label-lg">Ceftriaxone</p>
+                        <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">1 g · IV · BD</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center">
+                    <button type="button" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/40 font-mono text-label-sm tabular-nums">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+                      <span data-design-text-token="label-sm">10:05</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center bg-light-secondary-container/20"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center">
+                    <button type="button" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-dashed border-light-primary/60 font-mono text-label-sm tabular-nums">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm">22:00</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Insulin Regular (HIGH ALERT + Due Now Selected) -->
+                <tr class="hover:bg-light-surface-container-low/40 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded bg-light-error-container/70 text-light-error flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">syringe</span>
+                      </span>
+                      <div>
+                        <div class="flex items-center gap-gutter-xs whitespace-nowrap">
+                          <p class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Insulin Regular</p>
+                          <span class="px-gutter-xs py-0.5 rounded bg-light-error text-light-on-error font-label text-label-sm" data-design-text-token="label-sm">HIGH</span>
+                        </div>
+                        <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">6 U · SC · TDS</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center">
+                    <button type="button" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/40 font-mono text-label-sm tabular-nums">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+                      <span data-design-text-token="label-sm">07:30</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center bg-light-secondary-container/20">
+                    <button id="insulin-due-pill" type="button" aria-pressed="true" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border-2 border-light-on-surface shadow-sm font-mono text-label-sm tabular-nums">
+                      <span id="insulin-due-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">priority_high</span>
+                      <span id="insulin-due-time" data-design-text-token="label-sm">13:00</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center">
+                    <button type="button" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-dashed border-light-primary/60 font-mono text-label-sm tabular-nums">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm">19:00</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                </tr>
+
+                <!-- Row 3: Pantoprazole -->
+                <tr class="hover:bg-light-surface-container-low/40 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded bg-light-secondary-container/60 text-light-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pill</span>
+                      </span>
+                      <div>
+                        <p class="font-headline text-label-lg text-light-on-surface whitespace-nowrap" data-design-text-token="label-lg">Pantoprazole</p>
+                        <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">40 mg · Oral · OD</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center">
+                    <button type="button" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/40 font-mono text-label-sm tabular-nums">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+                      <span data-design-text-token="label-sm">06:10</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center bg-light-secondary-container/20"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                </tr>
+
+                <!-- Row 4: Metformin (Held for NPO) -->
+                <tr class="hover:bg-light-surface-container-low/40 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded bg-light-secondary-container/60 text-light-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pill</span>
+                      </span>
+                      <div>
+                        <p class="font-headline text-label-lg text-light-on-surface whitespace-nowrap" data-design-text-token="label-lg">Metformin</p>
+                        <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">500 mg · Oral · BD</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center">
+                    <button type="button" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container border border-light-error/40 font-mono text-label-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">pause</span>
+                      <span data-design-text-token="label-sm">NPO</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center bg-light-secondary-container/20"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center">
+                    <button type="button" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-dashed border-light-primary/60 font-mono text-label-sm tabular-nums">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm">22:00</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Paracetamol (PRN) -->
+                <tr class="hover:bg-light-surface-container-low/40 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-8 h-8 rounded bg-light-secondary-container/60 text-light-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true" data-original-icon="iv_bag">circle</span>
+                      </span>
+                      <div>
+                        <div class="flex items-center gap-gutter-xs whitespace-nowrap">
+                          <p class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Paracetamol</p>
+                          <span class="px-gutter-xs py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">PRN</span>
+                        </div>
+                        <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">1 g · IV · SOS</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center">
+                    <button type="button" class="inline-flex flex-col items-center justify-center min-w-16 min-h-[44px] px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/40 font-mono text-label-sm tabular-nums">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+                      <span data-design-text-token="label-sm">09:20</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-xs py-gutter-md text-center bg-light-secondary-container/20"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                  <td class="px-gutter-xs py-gutter-md text-center"></td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Legend Footer -->
+          <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/60 bg-light-surface-container-low/50 flex flex-wrap items-center gap-gutter-lg font-label text-label-sm text-light-on-surface-variant">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[15px] text-success" aria-hidden="true">check</span>
+              <span data-design-text-token="label-sm">Given</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[15px] text-warning" aria-hidden="true">priority_high</span>
+              <span data-design-text-token="label-sm">Due</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm">Scheduled</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[15px] text-light-error" aria-hidden="true">pause</span>
+              <span data-design-text-token="label-sm">Held</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Right: Five Rights & Administration Sign-Off Drawer -->
+        <aside aria-label="Selected dose administration sign-off" class="bg-light-surface-container-lowest/95 border border-light-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-error-container/70 text-light-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">syringe</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Insulin Regular</h2>
+                <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">6 U · SC · TDS</p>
+              </div>
+            </div>
+            <span class="px-gutter-xs py-0.5 rounded bg-light-error text-light-on-error font-label text-label-sm shrink-0" data-design-text-token="label-sm">HIGH</span>
+          </div>
+
+          <p id="selected-dose-status" class="font-label text-label-md text-on-warning-container bg-warning-container/60 px-gutter-md py-gutter-xs rounded tabular-nums" data-design-text-token="label-md">
+            Status: Due · 13:00
+          </p>
+
+          <!-- 5 Rights Verification -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">5 rights (tap each)</span>
+            <div class="grid grid-cols-5 gap-gutter-xs text-center">
+              <button type="button" data-right-btn aria-pressed="true" class="flex flex-col items-center gap-1 min-h-[44px] py-gutter-xs rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Patient</span>
+              </button>
+              <button type="button" data-right-btn aria-pressed="true" class="flex flex-col items-center gap-1 min-h-[44px] py-gutter-xs rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medication</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Drug</span>
+              </button>
+              <button type="button" data-right-btn aria-pressed="true" class="flex flex-col items-center gap-1 min-h-[44px] py-gutter-xs rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Dose</span>
+              </button>
+              <button type="button" data-right-btn aria-pressed="false" class="flex flex-col items-center gap-1 min-h-[44px] py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">syringe</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Route</span>
+              </button>
+              <button type="button" data-right-btn aria-pressed="false" class="flex flex-col items-center gap-1 min-h-[44px] py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Time</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Blood Sugar -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Blood sugar (mg/dL)</span>
+            <input id="input-blood-sugar" type="number" value="184" placeholder="e.g. 180" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </label>
+
+          <!-- Injection Site -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Injection site</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" data-site-btn aria-pressed="true" class="min-h-[44px] px-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">Abdomen</button>
+              <button type="button" data-site-btn aria-pressed="false" class="min-h-[44px] px-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change">Arm</button>
+              <button type="button" data-site-btn aria-pressed="false" class="min-h-[44px] px-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change">Thigh</button>
+            </div>
+          </div>
+
+          <!-- Witness (Second Nurse) -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Witness (second nurse)</span>
+            <input id="input-witness" type="text" placeholder="Name / PIN" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </label>
+
+          <!-- Reason (Hold / Omit) -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Reason (for hold / omit)</span>
+            <input id="input-reason" type="text" placeholder="e.g. NPO, refused" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </label>
+
+          <!-- Actions -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <button id="btn-mark-given" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              <span data-design-text-token="label-lg">Sign &amp; mark given</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button id="btn-hold-dose" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container/50 transition-colors duration-state-change">
+                Hold
+              </button>
+              <button id="btn-omit-dose" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-error font-label text-label-md hover:bg-light-error-container/40 transition-colors duration-state-change">
+                Omit / refused
+              </button>
+            </div>
+
+            <button id="btn-undo-mar" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:text-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+              <span data-design-text-token="label-md">Undo entry</span>
+            </button>
+          </div>
+        </aside>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-right-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var active = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', active ? 'false' : 'true');
+          if (active) {
+            btn.className = 'flex flex-col items-center gap-1 min-h-[44px] py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary transition-colors duration-state-change';
+          } else {
+            btn.className = 'flex flex-col items-center gap-1 min-h-[44px] py-gutter-xs rounded bg-light-primary text-light-on-primary transition-colors duration-state-change';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-site-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-site-btn]').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'min-h-[44px] px-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'min-h-[44px] px-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change';
+        });
+      });
+
+      var statusEl = document.getElementById('selected-dose-status');
+      var pill = document.getElementById('insulin-due-pill');
+      var pillIcon = document.getElementById('insulin-due-icon');
+      var pillTime = document.getElementById('insulin-due-time');
+      var givenCount = document.getElementById('ring-given-count');
+      var dueCount = document.getElementById('ring-due-count');
+
+      document.getElementById('btn-mark-given').addEventListener('click', function () {
+        var now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = 'Status: Given · ' + now;
+        statusEl.className = 'font-label text-label-md text-on-success-container bg-success-container px-gutter-md py-gutter-xs rounded tabular-nums';
+        pill.className = 'inline-flex flex-col items-center justify-center min-w-[76px] min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/40 font-mono text-label-sm tabular-nums';
+        pillIcon.textContent = 'check';
+        pillTime.textContent = now;
+        givenCount.textContent = '5';
+        dueCount.textContent = '0';
+      });
+
+      document.getElementById('btn-undo-mar').addEventListener('click', function () {
+        statusEl.textContent = 'Status: Due · 13:00';
+        statusEl.className = 'font-label text-label-md text-on-warning-container bg-warning-container/60 px-gutter-md py-gutter-xs rounded tabular-nums';
+        pill.className = 'inline-flex flex-col items-center justify-center min-w-[76px] min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container border-2 border-light-on-surface shadow-sm font-mono text-label-sm tabular-nums';
+        pillIcon.textContent = 'priority_high';
+        pillTime.textContent = '13:00';
+        givenCount.textContent = '4';
+        dueCount.textContent = '1';
+      });
+    })();
+  </script>
+
+
+</body></html>

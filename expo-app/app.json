@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "VanaCare HIS",
+    "slug": "vanacare-his",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F6FBF2",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#00652C"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "VanaCare HIS",
+  "description": "In-patient clinical management system with admission notes, medication and investigation orders, ward round vitals trends, and Medication Administration Record (MAR).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
